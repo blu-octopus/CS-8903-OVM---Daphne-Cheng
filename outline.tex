@@ -1,0 +1,69 @@
+\section{I. Introduction}
+\begin{itemize}
+    \item \textbf{Context:} Generative UI (GenUI) accelerates front-end development but must adhere to enterprise design systems. In cognitive science, these design systems operate as \textit{highly formal, axiomatic concepts}—defined by strict, unbending rules and zero-deviation tokens (e.g., exact hex codes and spacing scales).
+    \item \textbf{Problem:} Standard AI models fundamentally misunderstand this order of concepts. They evaluate design patterns as \textit{non-formal, exemplar concepts}, relying on generalized visual memories and probabilistic mimicry ("vibe-coding") rather than deterministic logic \cite{si2025design2code}.
+    \item \textbf{Impact:} Because models treat strict axiomatic rules as fuzzy exemplar prototypes, they consistently generate non-compliant layouts, resulting in Web Content Accessibility Guidelines (WCAG) violations \cite{yoon2026a11yn} and developer prompt fatigue.
+    \item \textbf{Proposed Framework:} Introduction of an Agentic Mixture of Experts (MoE) architecture to enforce formal, axiomatic design constraints via specialized routing.
+    \item \textbf{Research Questions (RQs):} Define the four core RQs: Architecture (RQ1), Comparative Benchmarking against context-steered baselines (RQ2), Accessibility Enforcement (RQ3), and Efficiency Trade-offs (RQ4).
+\end{itemize}
+\section{II. Related Work \& Literature Gap Analysis}
+\begin{itemize}
+    \item \textbf{GenUI Layout and Accessibility Limitations:} Current state-of-the-art multimodal models struggle with accurate layout generation \cite{si2025design2code} and require heavy intervention for accessibility compliance \cite{yoon2026a11yn}.
+    \item \textbf{Compositional Reasoning Deficits:} Standard LLMs lack the logical coherence required to understand spatial relationships and token rules, treating axiomatic constraints as probabilistic prototypes \cite{lee2025arc}.
+    \item \textbf{Failures of Context Steering:} The industry standard of injecting large design systems into prompts (e.g., \texttt{design.md}) triggers context window saturation, significantly degrading performance \cite{du2025context}.
+    \item \textbf{Attention Degradation:} Models fail to robustly utilize information placed in the middle of long input contexts, leading to hallucinated styles \cite{liu2024lost}.
+    \item \textbf{Literature Gap:} There is a need for a highly scalable, context-light paradigm that isolates tasks to prevent information overload.
+\end{itemize}
+
+\section{III. Proposed System Architecture}
+\begin{itemize}
+    \item \textbf{Architectural Overview:} Description of the Agentic Mixture of Experts (MoE) task decomposition flow.
+    \item \textbf{Supervisor Agent:} Evaluates the initial prompt, determines requirements, and formats them into a lightweight JSON schema.
+    \item \textbf{Expert Routing:}
+    \begin{itemize}
+        \item \textbf{Layout Expert:} Generates the React DOM structure independent of specific CSS variables.
+        \item \textbf{Token Expert:} Receives a narrow subset of the IBM Carbon dictionary to strictly map colors and spacing.
+        \item \textbf{Accessibility Expert:} Audits the structural layout for contrast and ARIA label compliance.
+    \end{itemize}
+    \item \textbf{Mechanism:} Context isolation prevents the model from guessing or fabricating unauthorized styles.
+\end{itemize}
+
+\section{IV. Implementation \& Experimental Setup}
+\begin{itemize}
+    \item \textbf{Design System Environment:} Utilization of the open-source IBM Carbon Design System for benchmarking.
+    \item \textbf{Baselines:} 
+    \begin{itemize}
+        \item \textit{Control Group:} Standard unified language models receiving monolithic prompts (Context-Steered).
+        \item \textit{Treatment Group:} The proposed Agentic MoE framework.
+    \end{itemize}
+    \item \textbf{Standardized Test Bench:} Definition of five enterprise prompts targeting specific UI states and accessibility rules:
+    \begin{enumerate}
+        \item Enterprise Data Table (evaluates UI state semantic tokens).
+        \item Multi-Step Registration Form (evaluates layout stability and spacing tokens).
+        \item Analytics KPI Overview Grid (evaluates typographic hierarchy tokens).
+        \item Destructive Action Modal (evaluates specific danger tokens and focus trapping).
+        \item Global Shell \& Navigation (evaluates z-index layering and large-scale background tokens).
+    \end{enumerate}
+\end{itemize}
+
+\section{V. Evaluation \& Benchmarking}
+\begin{itemize}
+    \item \textbf{Token Adherence (RQ1):} Comparison of Token Coverage Ratio (TCR) between the monolithic model and the MoE framework, measuring valid IBM Carbon tokens versus raw CSS values.
+    \item \textbf{Layout Stability (RQ2):} Measurement of structural drift using Abstract Syntax Tree (AST) edit distance from gold-standard references.
+    \item \textbf{Accessibility (RQ3):} Evaluation of WCAG 2.1 AA pass rates between the baseline and the autonomous MoE Accessibility Expert.
+    \item \textbf{Efficiency Trade-offs (RQ4):} Analysis of the generation latency overhead introduced by MoE versus the reduction in human-in-the-loop prompt iterations (developer fatigue).
+\end{itemize}
+
+\section{VI. Discussion and Limitations}
+\begin{itemize}
+    \item \textbf{Conceptual Misalignment:} Discussion on how standard models optimize for probabilistic mimicry (exemplar reasoning), whereas enterprise design systems require exact compliance (axiomatic reasoning).
+    \item \textbf{System Efficacy:} How the MoE architecture mechanically constrains reasoning scope to enforce deterministic tasks.
+    \item \textbf{Limitations:} Acknowledgment of latency overhead in sequential auditing and challenges scaling to massive, multi-brand enterprise libraries without Retrieval-Augmented Generation (RAG).
+\end{itemize}
+
+\section{VII. Conclusion}
+\begin{itemize}
+    \item \textbf{Summary of Problem:} Standard models default to probabilistic "vibe-coding," resulting in non-compliant enterprise layouts.
+    \item \textbf{Summary of Solution:} The Agentic MoE architecture decomposes UI generation, routing layout, token mapping, and accessibility to specialized agents.
+    \item \textbf{Final Impact:} The framework translates fuzzy exemplar reasoning into strict axiomatic compliance, improving token accuracy and WCAG adherence while shifting the correction burden from human developers to an autonomous network.
+\end{itemize}

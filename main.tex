@@ -1,12 +1,33 @@
-\documentclass{ieeeaccess}
-\usepackage{cite}
-\usepackage{amsmath,amssymb,amsfonts}
-\usepackage{algorithmic}
-\usepackage{graphicx}
-\usepackage{textcomp}
-\usepackage{booktabs}
+%%
+%% Generative User Interface (UI) Design Markup Language (GUIDeML)
+%% ACM Transactions on Management Information Systems (TMIS)
+%% Manuscript ID TMIS-12-2026-0161
+%%
+%% Compile: pdflatex main; bibtex main; pdflatex main; pdflatex main
+%% Overleaf: Compiler = pdfLaTeX, Main document = main.tex
+%%
+%% acmsmall = ACM single-column journal format (editorial requirement).
+%%
+\documentclass[acmsmall,screen,review]{acmart}
+
+\acmJournal{TMIS}
+\acmYear{2026}
+\acmVolume{0}
+\acmNumber{0}
+\acmArticle{0}
+\acmMonth{12}
+\acmDOI{10.1145/XXXXXXX.XXXXXXX}
+
+\setcopyright{acmlicensed}
+\copyrightyear{2026}
+
+\settopmatter{printacmref=true}
+\citestyle{acmnumeric}
+
+% acmart already loads graphicx, booktabs, hyperref, amssymb, natbib.
+\usepackage{amsmath}
+\usepackage{bbm}
 \usepackage{listings}
-\usepackage{hyperref}
 
 \lstset{
   basicstyle=\ttfamily\scriptsize,
@@ -19,37 +40,67 @@
   xrightmargin=0pt
 }
 
-\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
-    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
-
 \begin{document}
-\history{Date of publication xxxx 00, 0000, date of current version xxxx 00, 0000.}
-\doi{10.1109/ACCESS.2026.0322000}
 
+%% Title must match the ScholarOne submission form EXACTLY.
+%% Current canonical wording (update ScholarOne if it still omits ``UI''):
 \title{Generative User Interface (UI) Design Markup Language (GUIDeML): UI Design Compliance in the Generative AI Era}
 
-\author{\uppercase{Daphne Cheng}\authorrefmark{1}, and \uppercase{Vijay K. Madisetti}\authorrefmark{2}, (Fellow, IEEE)}
+\author{Daphne Cheng}
+\affiliation{%
+  \institution{College of Computing, Georgia Institute of Technology}
+  \city{Atlanta} \state{Georgia} \country{USA}}
+\email{dcheng81@gatech.edu}
 
-\address[1]{College of Computing, Georgia Institute of Technology, Atlanta, GA 30332 USA (e-mail: dcheng81@gatech.edu)}
-\address[2]{School of Cybersecurity and Privacy, Georgia Institute of Technology, Atlanta, GA 30332 USA (e-mail: vkm@gatech.edu)}
+\author{Vijay K. Madisetti}
+\authornote{Corresponding author.}
+\affiliation{%
+  \institution{School of Cybersecurity and Privacy, Georgia Institute of Technology}
+  \city{Atlanta} \state{Georgia} \country{USA}}
+\email{vkm@gatech.edu}
 
-\corresp{Corresponding author: Vijay K. Madisetti (e-mail: vkm@gatech.edu).}
+\renewcommand{\shortauthors}{Cheng and Madisetti}
 
 \begin{abstract}
 Design may be conceptualized as an intrinsically abstract and axiomatic construct. Historically, practitioners in design and engineering have operationalized culturally contingent notions of taste by formalizing them into reproducible specifications, including natural-language style guidelines and executable implementations. By contrast, contemporary AI-based generative user interface (UI) models, despite substantially expanding the capabilities of AI-assisted UI development, often fail to maintain such coherence when applied across heterogeneous deployment contexts. A common industry mitigation approach is to embed \emph{design-oriented} or \emph{taste-oriented} markdown artifacts directly within large language model (LLM) prompts. Although these artifacts are typically brief and can yield acceptable outputs in isolated, single-generation settings, they do not reliably support synchronization in multi-agent environments or across enterprise workflow pipelines.
 This work presents GUIDeML, a purpose-built markup language formulated as a compact design toolkit that encodes design tokens, documentation constraints, and aesthetic intent (``design vibe'') as a reusable local representation with minimal character overhead. We evaluate the proposed toolkit across four design systems and five context-injection conditions, quantifying guideline adherence using a Governance Score normalized per 1{,}000 prompt tokens. The results suggest that a compressed, standardized design toolkit improves brand-consistent behavior in continuous, enterprise-scale generative UI production.
 \end{abstract}
 
+%% Regenerate via https://dl.acm.org/ccs if ACM requires exact concept IDs.
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10003120.10003121.10003129</concept_id>
+       <concept_desc>Human-centered computing~Interactive systems and tools</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10011007.10011006.10011008.10011024.10011032</concept_id>
+       <concept_desc>Software and its engineering~Domain specific languages</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010147.10010178.10010179.10010186</concept_id>
+       <concept_desc>Computing methodologies~Natural language generation</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10003456.10003457.10003521.10003525</concept_id>
+       <concept_desc>Social and professional topics~Management of computing and information systems</concept_desc>
+       <concept_significance>300</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+\ccsdesc[500]{Human-centered computing~Interactive systems and tools}
+\ccsdesc[500]{Software and its engineering~Domain specific languages}
+\ccsdesc[300]{Computing methodologies~Natural language generation}
+\ccsdesc[300]{Social and professional topics~Management of computing and information systems}
 
-\begin{keywords}
-Generative UI, Design Systems, Context Compression, Markup Language, Large Language Models
-\end{keywords}
-
-\titlepgskip=-15pt
+\keywords{Generative UI, Design Systems, Context Compression, Markup Language, Large Language Models}
 
 \maketitle
 
-\section{INTRODUCTION}
+\section{Introduction}
 
 Design can be conceptualized as an abstract and partly axiomatic construct shaped by socio-cultural context and shared aesthetic preferences. Over multiple decades, practitioners in interaction design and software engineering have developed systematic methodologies to operationalize these abstractions into explicit specifications and executable implementations---namely, design systems intended to be reproducible, interpretable, and scalable across collaborative teams. With the increasing adoption of Large Language Models (LLMs) for user interface synthesis (generative UI), an important research and engineering problem has become salient: how can abstract design principles be decomposed into formal, scalable representational frameworks and constraint sets such that AI systems can reliably encode, reproduce, and extend a brand's aesthetic ``taste'' and cultural identity over time?
 
@@ -66,7 +117,7 @@ To scope our evaluation to the empirical measurements and model runs executed in
     \item \textbf{RQ3 (Portability \& Encoding Compactness):} Does the GUIDeML encoding remain compact across other design-system packs (shadcn/ui, Material~3, and custom \texttt{DESIGN.md}), and how does Markdown compare against the toolkit on the systems our Carbon-based grader can score?
 \end{itemize}
 
-\section{RELATED WORK \& LITERATURE GAP ANALYSIS}
+\section{Related Work and Literature Gap Analysis}
 
 Current visual benchmarks, including screenshot-to-code evaluation protocols, predominantly quantify pixel-level or perceptual similarity to a reference image~\cite{wu2023webui}. However, they do not account for the underlying token-based constraints or the computational and compliance costs associated with producing the rendered output, and are therefore inadequate for assessing adherence to and performance within enterprise-scale design systems.
 
@@ -74,8 +125,9 @@ The same limit appears in screenshot-to-code benchmarks such as pix2code~\cite{b
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth,height=0.25\textheight,keepaspectratio]{figures/workflow_overview.png}
+    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/workflow_overview.png}
     \caption{Overview of standard baseline workflows for context injection and structural UI generation.}
+    \Description[Baseline context-injection workflows for UI generation]{A flow diagram in which design documentation, a flat JSON component dump, and a registry lookup each feed a large language model prompt, which then emits generated interface code that is checked for design-system compliance.}
     \label{fig:flowchart_initial}
 \end{figure}
 
@@ -85,14 +137,15 @@ Moreover, context engineering within the domain of design systems remains an act
 
 A key limitation in the current literature is the absence of a low-overhead, reusable markup encoding scheme that formally links structural tokens to abstract, rule-based representations of taste and aesthetic principles.
 
-\section{PROPOSED GUIDEML SYSTEM ARCHITECTURE}
+\section{Proposed GUIDeML System Architecture}
 
 We introduce a novel GUI design markup language format, GUIDeML, intended to function as a compact design toolkit. The proposed language aims to mediate between machine-interpretable code representations and higher-level, human-centered design principles, thereby facilitating a more direct correspondence between formal specifications and conceptual design intent (Fig.~\ref{fig:flowchart_mine}).
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth,height=0.26\textheight,keepaspectratio]{figures/pipeline.png}
+    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/pipeline.png}
     \caption{Proposed GUIDeML Compact Toolkit pipeline integrating structural tokens with rule-based taste representations.}
+    \Description[The GUIDeML compact toolkit pipeline]{A pipeline diagram showing design tokens, documentation constraints, and taste rules compiled into a single compact GUIDeML artifact, which is injected into a large language model prompt and graded for naming, structure, and usage compliance.}
     \label{fig:flowchart_mine}
 \end{figure}
 
@@ -105,7 +158,7 @@ Our proposal consolidates the core constituents of a comprehensive design system
 
 Rather than providing a large language model (LLM) with an extensive, weakly structured narrative describing a brand's design ``vibe,'' the proposed markup language formalizes such qualitative descriptions by encoding them into compact, information-dense schemas with low character overhead. For instance, a multi-sentence specification of error-state semantics can be reduced to a concise key--value constraint (e.g., \texttt{danger=irreversible\_actions\_only}). This representation enables the systematic retrieval and reuse of the underlying stylistic intent across heterogeneous application contexts while preserving the essential cultural and normative characteristics of the design system.
 
-\section{IMPLEMENTATION \& EXPERIMENTAL SETUP}
+\section{Implementation and Experimental Setup}
 
 Our evaluation separates static on-disk encoding measurements from live LLM generation runs across four design systems: IBM Carbon v11 (primary enterprise system)~\cite{carbon11}, shadcn/ui~\cite{shadcn}, Material~3~\cite{material3}, and a custom \texttt{DESIGN.md} aesthetic reference~\cite{designmd2025}:
 \begin{itemize}
@@ -121,13 +174,13 @@ Our evaluation separates static on-disk encoding measurements from live LLM gene
     \item \textbf{Cross-System Portability Generations (RQ3):} Five-condition runs were not executed off Carbon. Instead, we run a head-to-head Markdown (\textbf{B1}) versus GUIDeML (\textbf{T}) comparison with Mistral Large on $20$ tasks ($1$ repetition) and report generation scores only on the systems our Carbon-oriented grader can validly score.
 \end{itemize}
 
-Each generated UI is graded across three binary indicators: lexical token and component naming ($\mathbb{1}_{\mathrm{names}}$), valid DOM and component nesting ($\mathbb{1}_{\mathrm{structure}}$), and semantic/taste adherence ($\mathbb{1}_{\mathrm{usage}}$), where Usage is evaluated via an automated rule-based heuristic rather than a human or LLM judge. The composite Governance Score ($\mathrm{GS}$) is defined as
+Each generated UI is graded across three binary indicators: lexical token and component naming ($\mathbbm{1}_{\mathrm{names}}$), valid DOM and component nesting ($\mathbbm{1}_{\mathrm{structure}}$), and semantic/taste adherence ($\mathbbm{1}_{\mathrm{usage}}$), where Usage is evaluated via an automated rule-based heuristic rather than a human or LLM judge. The composite Governance Score ($\mathrm{GS}$) is defined as
 \begin{equation}
-\mathrm{GS}=0.35\cdot\mathbb{1}_{\mathrm{names}}+0.35\cdot\mathbb{1}_{\mathrm{structure}}+0.30\cdot\mathbb{1}_{\mathrm{usage}}
+\mathrm{GS}=0.35\cdot\mathbbm{1}_{\mathrm{names}}+0.35\cdot\mathbbm{1}_{\mathrm{structure}}+0.30\cdot\mathbbm{1}_{\mathrm{usage}}
 \end{equation}
 with $\mathrm{GS}$ set to $0$ on a compile failure, and token-normalized efficiency is computed as $\mathrm{GS/1k}=\mathrm{GS}/\mathrm{tokens_{in}}\times 1000$.
 
-\section{EVALUATION \& BENCHMARKING}
+\section{Evaluation and Benchmarking}
 
 System performance is operationalized via on-disk encoding budgets and, for live generation runs, the Governance Score ($\mathrm{GS}$) and token-normalized $\mathrm{GS/1k}$ decomposed across Names, Structure, and Usage.
 
@@ -137,8 +190,9 @@ Relative savings improve with pack scale: T is $\mathbf{0.53\times}$ B1 at S and
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth,height=0.22\textheight,keepaspectratio]{figures/context_chars.png}
+    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/context_chars.png}
     \caption{Measured on-disk context characters by condition and Carbon pack scale (static encodings, no model run).}
+    \Description[Grouped bar chart of context characters by condition and pack scale]{Grouped bars for Carbon pack scales S, M, and L compare Markdown, flat JSON, and the GUIDeML toolkit. The toolkit bar is the shortest at every scale, and the gap widens as the pack scale grows.}
     \label{fig:chars}
 \end{figure}
 
@@ -170,8 +224,9 @@ On-disk scale-S toolkit files measure 1{,}624 (shadcn/ui), 1{,}657 (Material~3),
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth,height=0.21\textheight,keepaspectratio]{figures/taste_compression.png}
+    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/taste_compression.png}
     \caption{Taste compression: raw \texttt{TASTES.md} vs compressed taste block.}
+    \Description[Bar chart comparing raw and compressed taste encodings]{Two bars compare the raw TASTES.md file at 1,794 characters with the compressed taste block at 1,062 characters, a ratio of 0.59.}
     \label{fig:taste}
 \end{figure}
 
@@ -210,8 +265,9 @@ On disk, relative to the markdown baseline (B1), the toolkit (T) reduces estimat
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth,height=0.22\textheight,keepaspectratio]{figures/token_savings.png}
+    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/token_savings.png}
     \caption{On-disk token savings across Carbon pack scales.}
+    \Description[Bar chart of estimated token savings by pack scale]{Bars show the estimated prompt tokens saved by the GUIDeML toolkit relative to the Markdown baseline: 678 tokens at scale S and 8,911 tokens at scale L.}
     \label{fig:tokensavings}
 \end{figure}
 
@@ -236,12 +292,13 @@ T & 0.362 & 1218.186 & 0.296 \\
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth,height=0.22\textheight,keepaspectratio]{figures/gs_by_condition.png}
+    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/gs_by_condition.png}
     \caption{Mean Governance Score ($\mathrm{GS}$) and token-normalized $\mathrm{GS/1k}$ by condition on Carbon pack~S (Mistral Large).}
+    \Description[Paired bar chart of Governance Score and GS per 1k tokens by condition]{Paired bars for the five conditions B0, B1, B2, B3, and the GUIDeML toolkit. The toolkit has the highest raw Governance Score at 0.362 and the highest token-normalized score at 0.296 per thousand tokens.}
     \label{fig:gs_cond}
 \end{figure}
 
-\subsection{Failure Modes (RQ2)}
+\subsection{Failure Modes (RQ2)}\label{sec:rq2}
 \begin{table}[!t]
 \centering
 \caption{Pass rate by score class (Carbon~S, Mistral Large).}
@@ -261,15 +318,16 @@ T & 17.4\% & 36.0\% & 58.1\% \\
 
 \begin{figure}[!t]
     \centering
-    \includegraphics[width=\columnwidth,height=0.22\textheight,keepaspectratio]{figures/rq2_pass_rates.png}
+    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/rq2_pass_rates.png}
     \caption{Pass rates across Names, Structure, and Usage grading dimensions on Carbon pack~S (Mistral Large).}
+    \Description[Grouped bar chart of pass rates across three grading dimensions]{Grouped bars for the five conditions across the Names, Structure, and Usage dimensions. For the GUIDeML toolkit, Names passes 17.4 percent, Structure 36.0 percent, and Usage 58.1 percent, making Names the weakest dimension.}
     \label{fig:rq2_pass}
 \end{figure}
 
 On the Carbon pack~S Mistral Large run (Table~\ref{tab:rq2} and Fig.~\ref{fig:rq2_pass}), the toolkit (T) achieves pass rates of $17.4\%$ on Names, $36.0\%$ on Structure, and $58.1\%$ on Usage. When T misses, the primary failure mode is lexical token and component naming (\textbf{Names} is the weakest axis at $17.4\%$), followed by structural composition (\textbf{Structure} at $36.0\%$). By contrast, \textbf{Usage}---evaluated via our automated heuristic rather than a human or LLM judge---is the strongest of the three axes ($58.1\%$, outperforming Markdown's $45.3\%$).
 
 \subsection{Portability across Systems (RQ3)}
-Table~\ref{tab:transfer} shows that the same GUIDeML encoding remains compact on disk across non-Carbon packs ($1{,}086$ to $1{,}657$ characters). For live generation, B1 versus T was run across four systems ($20$ tasks, $1$ repetition), and Table~\ref{tab:rq3} reports results on the two systems where our automated grader can validly score both conditions: Carbon and \texttt{DESIGN.md}. The harness sets $\mathrm{GS}=0$ when a generated component name falls outside that pack's catalog. Every shadcn/ui generation, and every Material~3 Markdown generation, was gated this way, so those cells are unscored rather than measured zeros. We therefore report live scores only for Carbon and \texttt{DESIGN.md}, where most generations were not gated. This gate is separate from the Carbon result in Section~V-C: on Carbon, where the catalog matches the tasks, Names still passes only $17.4\%$ of the time.
+Table~\ref{tab:transfer} shows that the same GUIDeML encoding remains compact on disk across non-Carbon packs ($1{,}086$ to $1{,}657$ characters). For live generation, B1 versus T was run across four systems ($20$ tasks, $1$ repetition), and Table~\ref{tab:rq3} reports results on the two systems where our automated grader can validly score both conditions: Carbon and \texttt{DESIGN.md}. The harness sets $\mathrm{GS}=0$ when a generated component name falls outside that pack's catalog. Every shadcn/ui generation, and every Material~3 Markdown generation, was gated this way, so those cells are unscored rather than measured zeros. We therefore report live scores only for Carbon and \texttt{DESIGN.md}, where most generations were not gated. This gate is separate from the Carbon result in Section~\ref{sec:rq2}: on Carbon, where the catalog matches the tasks, Names still passes only $17.4\%$ of the time.
 
 \begin{table}[!t]
 \centering
@@ -287,13 +345,17 @@ DESIGN.md & 1.170 & 1.091 & -0.079 \\
 
 On the 20-task, one-repetition portability subset, GUIDeML improves $\mathrm{GS/1k}$ by $+0.199$ ($0.361$ vs.\ $0.162$). The Carbon means in Table~\ref{tab:rq1} ($0.296$ vs.\ $0.134$) come from the full set of 43 tasks and two repetitions, so the two Carbon rows are different samples, not a contradiction. On \texttt{DESIGN.md}, raw $\mathrm{GS}$ rises from $0.445$ under Markdown to $0.545$ under the toolkit, whereas $\mathrm{GS/1k}$ decreases slightly from $1.170$ to $1.091$ ($\Delta = -0.079$) because the baseline \texttt{DESIGN.md} prompt is short enough that adding structured toolkit headers increases the token denominator faster than the raw score gain.
 
-\section{CONCLUSION}
+\section{Conclusion}
 
 Generative user-interface (UI) models require explicit and formally specified design-system constraints. However, the direct provision of conventional design documentation or qualitative narratives of aesthetic preference (``taste'') does not produce robust alignment at an enterprise scale, particularly in settings where autonomous agents must repeatedly retrieve and operationalize the same abstract design intent across iterative workflows. To mitigate this limitation, we introduced GUIDeML, a markup language that serves as a compact design toolkit by unifying structural tokens, constraints derived from documentation, and higher-order aesthetic preferences into a single, token-efficient local encoding.
 
 In benchmarking evaluations on IBM Carbon pack~S, the toolkit achieved a mean Governance Score per 1{,}000 prompt tokens of $0.296~\mathrm{GS/1k}$ ($0.362~\mathrm{GS}$) compared to $0.134~\mathrm{GS/1k}$ ($0.270~\mathrm{GS}$) for standard Markdown and $0.126~\mathrm{GS/1k}$ ($0.050~\mathrm{GS}$) for registry-based lookup routing, while compressing on-disk context size to $0.33\times$ at scale~L. Practically, this decouples design-system updates from model weights and complex orchestration logic: rather than fine-tuning models or re-engineering routing pipelines whenever brand rules evolve, teams can compile updated documentation and qualitative guidelines into a portable GUIDeML artifact (e.g., packaged as a reusable agent skill) once and inject it across arbitrarily many downstream generation sessions at lower per-call token cost and higher compliance. Taken together, these findings indicate that a token-optimized markup representation can function as a scalable enterprise mechanism for repeated context injection across continuous, multi-step AI-based UI generation pipelines.
 
-\section{SAMPLE GUIDEML CONTEXT FILES}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+\appendix
+\section{Sample GUIDeML Context Files}
 
 Below are skeletal examples of the standard, uncompressed context files currently used in the industry, which the proposed toolkit compresses.
 
@@ -368,5 +430,4 @@ ALLOW
 Button,TextInput,Form,Tag,Grid,Column,Modal,DataTable,InlineNotification,Header
 \end{lstlisting}
 
-\EOD
 \end{document}

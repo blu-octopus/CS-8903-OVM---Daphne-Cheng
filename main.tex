@@ -6,9 +6,11 @@
 %% Compile: pdflatex main; bibtex main; pdflatex main; pdflatex main
 %% Overleaf: Compiler = pdfLaTeX, Main document = main.tex
 %%
-%% acmsmall = ACM single-column journal format (editorial requirement).
+%% Review submissions must use the manuscript option for ACM single-column
+%% review format (https://www.acm.org/publications/authors/submissions).
+%% After acceptance, switch to [acmsmall,screen] for camera-ready.
 %%
-\documentclass[acmsmall,screen,review]{acmart}
+\documentclass[manuscript,screen,review]{acmart}
 
 \acmJournal{TMIS}
 \acmYear{2026}
@@ -42,9 +44,9 @@
 
 \begin{document}
 
-%% Title must match the ScholarOne submission form EXACTLY.
-%% Current canonical wording (update ScholarOne if it still omits ``UI''):
-\title{Generative User Interface (UI) Design Markup Language (GUIDeML): UI Design Compliance in the Generative AI Era}
+%% Title must match the ScholarOne submission form EXACTLY
+%% (TMIS desk-reject item 1 for TMIS-12-2026-0161).
+\title{Generative User Interface (UI) Design Markup Language (GUIDeML): Design Compliance in the Generative AI Era}
 
 \author{Daphne Cheng}
 \affiliation{%
@@ -52,7 +54,9 @@
   \city{Atlanta} \state{Georgia} \country{USA}}
 \email{dcheng81@gatech.edu}
 
-\author{Vijay K. Madisetti}
+%% Name must match ScholarOne / co-author account exactly (Vijay K. Madisetti).
+%% Do not append IEEE fellowships or other titles to the author list.
+\author{Vijay K.\ Madisetti}
 \authornote{Corresponding author.}
 \affiliation{%
   \institution{School of Cybersecurity and Privacy, Georgia Institute of Technology}

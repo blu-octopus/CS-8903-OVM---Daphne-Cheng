@@ -1,8 +1,8 @@
 # GUIDeML — ACM TMIS manuscript (CS 8903)
 
-**Paper source of truth** for *Generative User Interface (UI) Design Markup Language (GUIDeML): UI Design Compliance in the Generative AI Era* (TMIS-12-2026-0161).
+**Paper source of truth** for *Generative User Interface (UI) Design Markup Language (GUIDeML): Design Compliance in the Generative AI Era* (TMIS-12-2026-0161).
 
-Format: ACM `acmart` **single-column** (`acmsmall,screen,review`).
+Format: ACM `acmart` **single-column review** (`manuscript,screen,review`). After acceptance, switch to `acmsmall,screen`.
 
 ## Repo split (no duplicates)
 
@@ -28,10 +28,10 @@ pdflatex main
 
 ## ScholarOne checklist (desk-reject items)
 
-1. Title on ScholarOne must match the `\title{}` in `main.tex` exactly (includes **UI Design** Compliance).
-2. Author names must match accounts: **Vijay K. Madisetti** (with middle initial), Daphne Cheng.
+1. Title on ScholarOne must match the `\title{}` in `main.tex` exactly (**Design Compliance**, not “UI Design Compliance”).
+2. Author names must match accounts: **Vijay K. Madisetti** (with middle initial), Daphne Cheng. Vijay must update his ScholarOne account if it still shows “Vijay Madisetti”.
 3. No `(Fellow, IEEE)` on the author list (removed).
-4. Single-column ACM format (this `acmsmall` template).
+4. Single-column ACM review format (`\documentclass[manuscript,screen,review]{acmart}`).
 
 ## Layout
 

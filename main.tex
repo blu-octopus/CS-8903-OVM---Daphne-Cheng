@@ -42,6 +42,11 @@
   xrightmargin=0pt
 }
 
+% Keep floats compact in single-column manuscript mode so figures never take over a page.
+\setlength{\textfloatsep}{10pt plus 2pt minus 4pt}
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
 \begin{document}
 
 %% Title must match the ScholarOne submission form EXACTLY
@@ -127,9 +132,9 @@ Current visual benchmarks, including screenshot-to-code evaluation protocols, pr
 
 The same limit appears in screenshot-to-code benchmarks such as pix2code~\cite{beltramelli2018pix2code} and Design2Code~\cite{si2025design2code}, and in agent benchmarks that score task success rather than design-system compliance~\cite{yao2023react,liu2023agent}. Structured markup has been proposed for other LLM interfaces: LLMON separates instructions from data at the model boundary~\cite{hind2026llmon}, and DocMark grounds multimodal models in layout-rich documents~\cite{xiao2025docmark}. Neither encodes a design system's tokens, documentation constraints, and taste as one reusable context block.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/workflow_overview.png}
+    \includegraphics[width=0.62\linewidth,height=0.25\textheight,keepaspectratio]{figures/workflow_overview.png}
     \caption{Overview of standard baseline workflows for context injection and structural UI generation.}
     \Description[Baseline context-injection workflows for UI generation]{A flow diagram in which design documentation, a flat JSON component dump, and a registry lookup each feed a large language model prompt, which then emits generated interface code that is checked for design-system compliance.}
     \label{fig:flowchart_initial}
@@ -145,9 +150,9 @@ A key limitation in the current literature is the absence of a low-overhead, reu
 
 We introduce a novel GUI design markup language format, GUIDeML, intended to function as a compact design toolkit. The proposed language aims to mediate between machine-interpretable code representations and higher-level, human-centered design principles, thereby facilitating a more direct correspondence between formal specifications and conceptual design intent (Fig.~\ref{fig:flowchart_mine}).
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/pipeline.png}
+    \includegraphics[width=0.62\linewidth,height=0.25\textheight,keepaspectratio]{figures/pipeline.png}
     \caption{Proposed GUIDeML Compact Toolkit pipeline integrating structural tokens with rule-based taste representations.}
     \Description[The GUIDeML compact toolkit pipeline]{A pipeline diagram showing design tokens, documentation constraints, and taste rules compiled into a single compact GUIDeML artifact, which is injected into a large language model prompt and graded for naming, structure, and usage compliance.}
     \label{fig:flowchart_mine}
@@ -166,7 +171,7 @@ Rather than providing a large language model (LLM) with an extensive, weakly str
 
 Our evaluation separates static on-disk encoding measurements from live LLM generation runs across four design systems: IBM Carbon v11 (primary enterprise system)~\cite{carbon11}, shadcn/ui~\cite{shadcn}, Material~3~\cite{material3}, and a custom \texttt{DESIGN.md} aesthetic reference~\cite{designmd2025}:
 \begin{itemize}
-    \item \textbf{Static Encoding \& Context Budgets (No Model):} We measure on-disk character and estimated token counts ($\text{chars}/4$) for IBM Carbon across nested pack scales S ($50$ tokens / $10$ components), M ($275$ / $76$), and L ($414$ / $220$) under Markdown (\textbf{B1}), flat JSON (\textbf{B2}), and GUIDeML (\textbf{T}), alongside standalone taste compression and scale-S toolkit sizes across all four systems. Scales M and L were measured statically on disk and were not executed in LLM generation runs.
+    \item \textbf{Static Encoding \& Context Budgets (No Model):} We measure on-disk character and estimated token counts ($\mathrm{chars}/4$) for IBM Carbon across nested pack scales S ($50$ tokens / $10$ components), M ($275$ / $76$), and L ($414$ / $220$) under Markdown (\textbf{B1}), flat JSON (\textbf{B2}), and GUIDeML (\textbf{T}), alongside standalone taste compression and scale-S toolkit sizes across all four systems. Scales M and L were measured statically on disk and were not executed in LLM generation runs.
     \item \textbf{Five-Condition Quality \& Failure-Mode Benchmark (RQ1 \& RQ2):} Live UI generation is evaluated using Mistral Large exclusively on IBM Carbon pack~S across $43$ intent-level tasks ($2$ repetitions per task) under five context conditions:
     \begin{itemize}
         \item \textbf{B0:} No context baseline.
@@ -192,15 +197,15 @@ System performance is operationalized via on-disk encoding budgets and, for live
 Table~\ref{tab:budget} and Fig.~\ref{fig:chars} report static on-disk Carbon prompt payloads (est.\ tokens $=$ chars$/4$, without model execution).
 Relative savings improve with pack scale: T is $\mathbf{0.53\times}$ B1 at S and $\mathbf{0.33\times}$ B1 at L.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/context_chars.png}
+    \includegraphics[width=0.78\linewidth,height=0.28\textheight,keepaspectratio]{figures/context_chars.png}
     \caption{Measured on-disk context characters by condition and Carbon pack scale (static encodings, no model run).}
     \Description[Grouped bar chart of context characters by condition and pack scale]{Grouped bars for Carbon pack scales S, M, and L compare Markdown, flat JSON, and the GUIDeML toolkit. The toolkit bar is the shortest at every scale, and the gap widens as the pack scale grows.}
     \label{fig:chars}
 \end{figure}
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \caption{Measured Carbon context budgets (on-disk encodings, no model).}
 \label{tab:budget}
@@ -226,15 +231,15 @@ T  & L & 17{,}413 & 4{,}353 & $\mathbf{0.33\times}$ \\
 Taste prose compresses from 1{,}794 to 1{,}062 characters (ratio $\mathbf{0.59}$; Table~\ref{tab:taste}, Fig.~\ref{fig:taste}).
 On-disk scale-S toolkit files measure 1{,}624 (shadcn/ui), 1{,}657 (Material~3), and 1{,}086 (\texttt{DESIGN.md}) characters versus Carbon-S at 3{,}044 (Table~\ref{tab:transfer}).
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/taste_compression.png}
+    \includegraphics[width=0.78\linewidth,height=0.28\textheight,keepaspectratio]{figures/taste_compression.png}
     \caption{Taste compression: raw \texttt{TASTES.md} vs compressed taste block.}
     \Description[Bar chart comparing raw and compressed taste encodings]{Two bars compare the raw TASTES.md file at 1,794 characters with the compressed taste block at 1,062 characters, a ratio of 0.59.}
     \label{fig:taste}
 \end{figure}
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \caption{Taste compression (on-disk encoding).}
 \label{tab:taste}
@@ -248,7 +253,7 @@ Compressed taste (in T) & 1{,}062 & 265 & $\mathbf{0.59}$ \\
 \end{tabular}
 \end{table}
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \caption{Measured on-disk toolkit prompt size on transfer packs (scale~S).}
 \label{tab:transfer}
@@ -267,9 +272,9 @@ DESIGN.md & 1{,}086 & 272 \\
 \subsection{Efficiency versus Quality (RQ1)}
 On disk, relative to the markdown baseline (B1), the toolkit (T) reduces estimated token usage by $1{,}439-761=\mathbf{678}$ tokens at scale~S (a $47\%$ reduction) and by $13{,}264-4{,}353=\mathbf{8{,}911}$ tokens at scale~L (a $67\%$ reduction), as illustrated in Fig.~\ref{fig:tokensavings}. Table~\ref{tab:rq1} counts full prompt tokens from the Mistral tokenizer, including the system instruction and the task. Table~\ref{tab:budget} counts only the on-disk context payload, estimated as characters$/4$. Relative to the JSON-dump baseline (B2), T requires $0.35\times$ as many tokens at scale~S and $0.36\times$ as many tokens at scale~L.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/token_savings.png}
+    \includegraphics[width=0.78\linewidth,height=0.28\textheight,keepaspectratio]{figures/token_savings.png}
     \caption{On-disk token savings across Carbon pack scales.}
     \Description[Bar chart of estimated token savings by pack scale]{Bars show the estimated prompt tokens saved by the GUIDeML toolkit relative to the Markdown baseline: 678 tokens at scale S and 8,911 tokens at scale L.}
     \label{fig:tokensavings}
@@ -277,7 +282,7 @@ On disk, relative to the markdown baseline (B1), the toolkit (T) reduces estimat
 
 In live generation runs on IBM Carbon pack~S with Mistral Large (Table~\ref{tab:rq1} and Fig.~\ref{fig:gs_cond}), the toolkit (T) beats Markdown (B1) on both raw compliance and token-normalized efficiency, achieving $0.362~\mathrm{GS}$ and $0.296~\mathrm{GS/1k}$ against Markdown at $0.270~\mathrm{GS}$ and $0.134~\mathrm{GS/1k}$. Across the two repetitions, the toolkit's mean $\mathrm{GS}$ is $0.362$ in both reps. On the same task and repetition, the toolkit's $\mathrm{GS}$ exceeds Markdown in 15 of 86 cells, ties in 65, and falls short in 6 (mean paired difference $+0.091$; $+0.060$ in repetition 0 and $+0.122$ in repetition 1). The zero-context baseline (B0) remains in Table~\ref{tab:rq1} for completeness; its $0.185~\mathrm{GS/1k}$ ratio is simply a denominator effect of its minimal prompt ($\approx 119.2$ tokens) divided into a near-zero compliance score ($0.022~\mathrm{GS}$) rather than competitive quality. Mock harness scores are excluded.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \caption{Mean GS / tokens / GS/1k by condition (Carbon~S, Mistral Large).}
 \label{tab:rq1}
@@ -294,16 +299,16 @@ T & 0.362 & 1218.186 & 0.296 \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/gs_by_condition.png}
+    \includegraphics[width=0.78\linewidth,height=0.28\textheight,keepaspectratio]{figures/gs_by_condition.png}
     \caption{Mean Governance Score ($\mathrm{GS}$) and token-normalized $\mathrm{GS/1k}$ by condition on Carbon pack~S (Mistral Large).}
     \Description[Paired bar chart of Governance Score and GS per 1k tokens by condition]{Paired bars for the five conditions B0, B1, B2, B3, and the GUIDeML toolkit. The toolkit has the highest raw Governance Score at 0.362 and the highest token-normalized score at 0.296 per thousand tokens.}
     \label{fig:gs_cond}
 \end{figure}
 
 \subsection{Failure Modes (RQ2)}\label{sec:rq2}
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \caption{Pass rate by score class (Carbon~S, Mistral Large).}
 \label{tab:rq2}
@@ -320,9 +325,9 @@ T & 17.4\% & 36.0\% & 58.1\% \\
 \end{tabular}
 \end{table}
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.85\linewidth,keepaspectratio]{figures/rq2_pass_rates.png}
+    \includegraphics[width=0.78\linewidth,height=0.28\textheight,keepaspectratio]{figures/rq2_pass_rates.png}
     \caption{Pass rates across Names, Structure, and Usage grading dimensions on Carbon pack~S (Mistral Large).}
     \Description[Grouped bar chart of pass rates across three grading dimensions]{Grouped bars for the five conditions across the Names, Structure, and Usage dimensions. For the GUIDeML toolkit, Names passes 17.4 percent, Structure 36.0 percent, and Usage 58.1 percent, making Names the weakest dimension.}
     \label{fig:rq2_pass}
@@ -333,7 +338,7 @@ On the Carbon pack~S Mistral Large run (Table~\ref{tab:rq2} and Fig.~\ref{fig:rq
 \subsection{Portability across Systems (RQ3)}
 Table~\ref{tab:transfer} shows that the same GUIDeML encoding remains compact on disk across non-Carbon packs ($1{,}086$ to $1{,}657$ characters). For live generation, B1 versus T was run across four systems ($20$ tasks, $1$ repetition), and Table~\ref{tab:rq3} reports results on the two systems where our automated grader can validly score both conditions: Carbon and \texttt{DESIGN.md}. The harness sets $\mathrm{GS}=0$ when a generated component name falls outside that pack's catalog. Every shadcn/ui generation, and every Material~3 Markdown generation, was gated this way, so those cells are unscored rather than measured zeros. We therefore report live scores only for Carbon and \texttt{DESIGN.md}, where most generations were not gated. This gate is separate from the Carbon result in Section~\ref{sec:rq2}: on Carbon, where the catalog matches the tasks, Names still passes only $17.4\%$ of the time.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \centering
 \caption{GS/1k and $\Delta(\mathrm{T}-\mathrm{B1})$ on scorable systems (Mistral Large, scale~S).}
 \label{tab:rq3}
@@ -358,6 +363,15 @@ In benchmarking evaluations on IBM Carbon pack~S, the toolkit achieved a mean Go
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{references}
 
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/daphne.jpeg}}]{Daphne Cheng}
+is pursuing an M.S. in Computer Science with a concentration in Human-Computer Interaction at the Georgia Institute of Technology, Atlanta, GA, USA. She received her B.A. in Game Design with a minor in Computer Science from the University of California, Santa Cruz, CA, USA. Her research and professional interests focus on design systems, human--AI interaction, and generative user interface engineering.
+\end{IEEEbiography}
+
+\begin{IEEEbiography}[{\includegraphics[width=1in,height=1.25in,clip,keepaspectratio]{figures/vijay.png}}]{Vijay K. Madisetti}
+(Fellow, IEEE) holds the position of Professor of Cybersecurity and Privacy at the Georgia Institute of Technology, Atlanta, GA.
+\end{IEEEbiography}
+
+\newpage
 \appendix
 \section{Sample GUIDeML Context Files}
 
